@@ -15,29 +15,27 @@ import uce.edu.ec.api.application.VehiculoService;
 import uce.edu.ec.api.application.representation.VehiculoRepresentation;
 
 @Path("/vehiculos")
+@Produces(MediaType.APPLICATION_JSON)
+@Consumes(MediaType.APPLICATION_JSON)
 public class VehiculoResource {
     @Inject
     private VehiculoService vehiculoService;
 
     @POST
-    @Path("")
-    @Consumes(MediaType.APPLICATION_JSON)
     @RolesAllowed("admin")
     public Response guardarVehiculo(VehiculoRepresentation vehiculo) {
-        vehiculoService.guardar(vehiculo);
-        return Response.status(Response.Status.CREATED).entity(vehiculo).build();
+        VehiculoRepresentation resultado = vehiculoService.guardar(vehiculo);
+        return Response.status(Response.Status.CREATED).entity(resultado).build();
     }
 
     @GET
-    @Path("")
-    @Produces(MediaType.APPLICATION_JSON)
     public Response listarVehiculos() {
         return Response.ok(vehiculoService.listarVehiculos()).build();
     }
 
     @DELETE
     @Path("/{id}")
-    @Produces(MediaType.APPLICATION_JSON)
+    @RolesAllowed("admin")
     public Response eliminarVehiculo(@PathParam("id") Integer id) {
         vehiculoService.eliminar(id);
         return Response.noContent().build();

@@ -20,15 +20,18 @@ public class VehiculoService {
     }
 
     @Transactional
-    public void guardar(VehiculoRepresentation vehiculo) {
+    public VehiculoRepresentation guardar(VehiculoRepresentation vehiculo) {
         Vehiculo v = convertirAEntidad(vehiculo);
         vehiculoRepository.persist(v);
+        vehiculo.setId(v.getId());
+        return vehiculo;
     }
 
     public VehiculoRepresentation buscarPorId(Integer id) {
         return convertirARepresentacion(vehiculoRepository.findById(id.longValue()));
     }
 
+    @Transactional
     public void eliminar(Integer id) {
         vehiculoRepository.deleteById(id.longValue());
     }
